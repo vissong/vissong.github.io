@@ -1,20 +1,3 @@
 {
-  "posts": [
-    {
-      "slug": "note-0066f6d",
-      "title": "厨房思路",
-      "excerpt": "参考图： 调整： 华帝的尺寸： 西门子水玲珑：https://item.jd.com/100168429868.html?pcdk=hS3eP6PCovHBeDk697BnUjD7WCJR3H5ye3k7CbT4upGoeiP1D2Cp5GnAEj0O.3z6a.aI3x&spmTag=YTAyMT…",
-      "category": "笔记",
-      "tags": [],
-      "date": "2026-11-25",
-      "updated": "2026-11-27",
-      "publishedAt": "2026-11-27T02:09:07.263Z",
-      "updatedAt": "2026-11-27T02:09:07.263Z",
-      "wordCount": 44,
-      "readingMinutes": 1,
-      "mediaCount": 5,
-      "cover": "./media/EE7B1987-1D66-43F9-B908-A114E7D573B5_1_105_c.jpeg",
-      "sourcePath": "笔记/装修笔记/厨房思路.md"
-    }
-  ]
+  "posts": []
 }
