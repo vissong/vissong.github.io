@@ -1,3 +1,20 @@
 {
-  "posts": []
+  "posts": [
+    {
+      "slug": "markdown-3218723",
+      "title": "📖 妙言 Markdown 语法指南",
+      "excerpt": "以《聊斋志异·婴宁》之美，展现 Markdown 之妙 --- - 标题格式 - 文本格式 - 列表 - 链接与图片 - 表格 - 代码 - 数学公式 - 图表 (Mermaid、PlantUML、Markmap) - 引用 - 任务列表 - 脚注 - 分隔线 --- --- 王子服游学期间，偶遇一…",
+      "category": "示例",
+      "tags": [],
+      "date": "2026-11-11",
+      "updated": "2026-11-27",
+      "publishedAt": "2026-11-27T02:25:46.721Z",
+      "updatedAt": "2026-11-27T02:25:46.721Z",
+      "wordCount": 1282,
+      "readingMinutes": 4,
+      "mediaCount": 0,
+      "cover": "",
+      "sourcePath": "示例/妙言 Markdown 语法指南.md"
+    }
+  ]
 }

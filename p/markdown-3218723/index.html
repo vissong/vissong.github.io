@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📖 妙言 Markdown 语法指南 · Vissong's Notes</title>
+  <meta name="description" content="以《聊斋志异·婴宁》之美，展现 Markdown 之妙 --- - 标题格式 - 文本格式 - 列表 - 链接与图片 - 表格 - 代码 - 数学公式 - 图表 (Mermaid、PlantUML、Markmap) - 引用 - 任务列表 - 脚注 - 分隔线 --- --- 王子服游学期间，偶遇一…">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="📖 妙言 Markdown 语法指南">
+  <meta property="og:description" content="以《聊斋志异·婴宁》之美，展现 Markdown 之妙 --- - 标题格式 - 文本格式 - 列表 - 链接与图片 - 表格 - 代码 - 数学公式 - 图表 (Mermaid、PlantUML、Markmap) - 引用 - 任务列表 - 脚注 - 分隔线 --- --- 王子服游学期间，偶遇一…">
+  <meta property="og:url" content="https://vissong.github.io/p/markdown-3218723/">
+  
+  
+<script>
+(function() {
+  var saved = localStorage.getItem('miaoyan-theme');
+  var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  var theme = saved || (prefersDark ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', theme);
+})();
+</script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.11.1/styles/github.min.css" media="(prefers-color-scheme: light)" id="hljs-light">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.11.1/styles/github-dark.min.css" media="(prefers-color-scheme: dark)" id="hljs-dark">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <style>
+
+:root {
+  --bg: #faf9f6;
+  --surface: #ffffff;
+  --surface-subtle: #f3f1ec;
+  --text: #1c1f23;
+  --text-secondary: #5c6470;
+  --text-muted: #8a929e;
+  --border: rgba(28, 31, 35, 0.09);
+  --border-strong: rgba(28, 31, 35, 0.16);
+  --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.08);
+  --code-bg: #f4f3ef;
+  --code-header: #eae8e2;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 8px 28px rgba(15, 23, 42, 0.07);
+  --radius: 12px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Inter", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Menlo, Monaco, Consolas, monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #111316;
+  --surface: #181b20;
+  --surface-subtle: #20242b;
+  --text: #e6e8ec;
+  --text-secondary: #a1a9b5;
+  --text-muted: #707885;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --accent: #60a5fa;
+  --accent-soft: rgba(96, 165, 250, 0.14);
+  --code-bg: #191d24;
+  --code-header: #222730;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 10px 32px rgba(0, 0, 0, 0.42);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.82;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+.brand:hover { text-decoration: none; color: var(--accent); }
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  border-radius: 9px;
+  height: 34px;
+  padding: 0 11px;
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.16s ease;
+}
+.icon-btn:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+  background: var(--surface-subtle);
+}
+
+
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2.5px;
+  width: 0%;
+  background: var(--accent);
+  z-index: 60;
+  transition: width 0.08s linear;
+}
+
+.layout {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 40px 24px 96px;
+  display: grid;
+  grid-template-columns: minmax(0, 760px) 240px;
+  gap: 56px;
+  justify-content: center;
+  align-items: start;
+}
+
+.article-shell {
+  min-width: 0;
+}
+
+.article-header {
+  margin-bottom: 36px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.article-kicker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.category-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 12px;
+}
+
+.article-title {
+  margin: 0 0 16px;
+  font-size: clamp(26px, 4vw, 36px);
+  line-height: 1.28;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  color: var(--text);
+}
+
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.tag {
+  font-size: 12px;
+  color: var(--text-secondary);
+  background: var(--surface-subtle);
+  padding: 2px 9px;
+  border-radius: 6px;
+}
+
+/* Mobile TOC */
+.mobile-toc {
+  display: none;
+  margin-bottom: 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+.mobile-toc summary {
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text-secondary);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.mobile-toc summary::after { content: "▾"; font-size: 12px; }
+.mobile-toc[open] summary::after { content: "▴"; }
+.mobile-toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 4px 16px 14px;
+  border-top: 1px solid var(--border);
+}
+
+/* Desktop Sticky TOC */
+.toc-aside {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
+  padding-left: 16px;
+  border-left: 1px solid var(--border);
+}
+.toc-title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 0 0 12px;
+}
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.toc-item a {
+  display: block;
+  padding: 4px 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  transition: color 0.15s ease;
+}
+.toc-item.toc-depth-3 a {
+  padding-left: 14px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.toc-item a:hover,
+.toc-item a.active {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* Prose Typography */
+.prose {
+  font-size: 16.5px;
+  line-height: 1.85;
+  color: var(--text);
+  word-break: break-word;
+}
+.prose > :first-child { margin-top: 0; }
+.prose p { margin: 0 0 1.25em; }
+
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  position: relative;
+  margin: 2em 0 0.75em;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  scroll-margin-top: 76px;
+}
+.prose h2 {
+  font-size: 1.48em;
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid var(--border);
+}
+.prose h3 { font-size: 1.22em; }
+.prose h4 { font-size: 1.05em; }
+
+.heading-anchor {
+  position: absolute;
+  left: -1.1em;
+  color: var(--text-muted);
+  opacity: 0;
+  font-weight: 400;
+  text-decoration: none !important;
+  transition: opacity 0.15s ease;
+}
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor { opacity: 0.7; }
+
+.prose blockquote {
+  margin: 1.5em 0;
+  padding: 14px 20px;
+  border-left: 3.5px solid var(--accent);
+  background: var(--surface-subtle);
+  border-radius: 0 10px 10px 0;
+  color: var(--text-secondary);
+}
+.prose blockquote p:last-child { margin-bottom: 0; }
+
+.prose ul, .prose ol {
+  margin: 0 0 1.25em;
+  padding-left: 1.55em;
+}
+.prose li { margin: 0.38em 0; }
+.prose li > ul, .prose li > ol { margin-top: 0.3em; margin-bottom: 0.3em; }
+.prose input[type="checkbox"] {
+  accent-color: var(--accent);
+  margin-right: 6px;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: none;
+  height: 1px;
+  background: var(--border);
+  margin: 2.4em 0;
+}
+
+.prose code:not(pre code) {
+  font-family: var(--font-mono);
+  font-size: 0.87em;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  padding: 0.14em 0.42em;
+  border-radius: 6px;
+}
+
+.code-block {
+  margin: 1.5em 0;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  background: var(--code-bg);
+}
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 14px;
+  background: var(--code-header);
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+.copy-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  border-radius: 6px;
+  padding: 2px 9px;
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.copy-btn:hover { color: var(--text); border-color: var(--border-strong); }
+.code-block pre {
+  margin: 0;
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.65;
+  background: transparent !important;
+}
+.code-block pre code {
+  background: transparent !important;
+  padding: 0 !important;
+  font-family: var(--font-mono);
+}
+
+/* Tables */
+.table-wrap {
+  margin: 1.6em 0;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+.prose th, .prose td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+.prose th {
+  background: var(--surface-subtle);
+  font-weight: 600;
+  color: var(--text);
+}
+.prose tr:last-child td { border-bottom: none; }
+
+/* Rich Media: Images, Videos, Audio, PDF, Attachments */
+.media-figure {
+  margin: 1.8em 0;
+  text-align: center;
+}
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  display: inline-block;
+}
+.prose img[data-zoomable] {
+  cursor: zoom-in;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.prose img[data-zoomable]:hover {
+  box-shadow: var(--shadow-md);
+}
+.media-figure figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.video-wrap {
+  margin: 1.8em 0;
+  display: flex;
+  justify-content: center;
+}
+.video-wrap video {
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  background: #000;
+}
+
+.audio-wrap {
+  margin: 1.5em 0;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.audio-title {
+  font-size: 13.5px;
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: var(--text-secondary);
+}
+.audio-wrap audio { width: 100%; }
+
+.pdf-embed {
+  margin: 1.8em 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+}
+.pdf-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  background: var(--surface-subtle);
+  border-bottom: 1px solid var(--border);
+  font-size: 13.5px;
+}
+.pdf-embed iframe {
+  width: 100%;
+  height: 620px;
+  border: none;
+  display: block;
+}
+
+.attachment-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  margin: 6px 0;
+}
+.attachment-card:hover {
+  text-decoration: none;
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.attachment-size {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.diagram-card {
+  margin: 1.8em 0;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow-x: auto;
+  text-align: center;
+}
+.markmap-card .markmap {
+  width: 100%;
+  min-height: 360px;
+}
+.markmap-card svg {
+  width: 100%;
+  min-height: 360px;
+}
+
+.math-block {
+  margin: 1.4em 0;
+  overflow-x: auto;
+  text-align: center;
+}
+
+.footnotes {
+  margin-top: 3em;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+.footnotes ol { padding-left: 1.4em; }
+.fn-back { margin-left: 4px; font-size: 12px; }
+
+.article-footer {
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(10, 12, 16, 0.88);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 24px;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 92vw;
+  max-height: 84vh;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+.lightbox-caption {
+  margin-top: 14px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  text-align: center;
+  max-width: 80vw;
+}
+.lightbox-close, .lightbox-nav {
+  position: fixed;
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(20, 22, 28, 0.72);
+  color: #fff;
+  cursor: pointer;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease;
+}
+.lightbox-close:hover, .lightbox-nav:hover { background: rgba(255, 255, 255, 0.2); }
+.lightbox-close { top: 20px; right: 20px; width: 40px; height: 40px; font-size: 20px; }
+.lightbox-nav { top: 50%; transform: translateY(-50%); width: 44px; height: 44px; font-size: 20px; }
+.lightbox-prev { left: 20px; }
+.lightbox-next { right: 20px; }
+
+@media (max-width: 1080px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 800px;
+    gap: 0;
+  }
+  .toc-aside { display: none; }
+  .mobile-toc { display: block; }
+}
+
+@media (max-width: 640px) {
+  .topbar-inner { padding: 0 16px; }
+  .layout { padding: 24px 16px 72px; }
+  .prose { font-size: 15.5px; }
+  .heading-anchor { display: none; }
+  .lightbox-nav { display: none; }
+}
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../">
+        <span>←</span>
+        <span>Vissong's Notes</span>
+      </a>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="切换浅色或深色主题">
+          <span id="themeIcon">◐</span>
+          <span id="themeLabel">主题</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <main class="article-shell">
+      <header class="article-header">
+        <div class="article-kicker">
+          <span class="category-pill">示例</span>
+          <span>发布于 2026-11-11</span>
+          <span>更新于 2026-11-27</span>
+        </div>
+        <h1 class="article-title">📖 妙言 Markdown 语法指南</h1>
+        <div class="article-meta">
+          <span>约 1282 字</span>
+          <span>·</span>
+          <span>阅读约 4 分钟</span>
+        </div>
+        
+      </header>
+
+      <details class="mobile-toc"><summary>目录 (25)</summary><ul class="toc-list"><li class="toc-item toc-depth-2"><a href="#目录" data-toc-id="目录">目录</a></li>
+<li class="toc-item toc-depth-2"><a href="#标题格式" data-toc-id="标题格式">标题格式</a></li>
+<li class="toc-item toc-depth-2"><a href="#王子服游于山中" data-toc-id="王子服游于山中">王子服游于山中</a></li>
+<li class="toc-item toc-depth-3"><a href="#忽见一女子美貌异常" data-toc-id="忽见一女子美貌异常">忽见一女子，美貌异常</a></li>
+<li class="toc-item toc-depth-2"><a href="#文本格式" data-toc-id="文本格式">文本格式</a></li>
+<li class="toc-item toc-depth-2"><a href="#列表" data-toc-id="列表">列表</a></li>
+<li class="toc-item toc-depth-3"><a href="#婴宁的奇异之处" data-toc-id="婴宁的奇异之处">婴宁的奇异之处</a></li>
+<li class="toc-item toc-depth-3"><a href="#故事发展顺序" data-toc-id="故事发展顺序">故事发展顺序</a></li>
+<li class="toc-item toc-depth-2"><a href="#链接与图片" data-toc-id="链接与图片">链接与图片</a></li>
+<li class="toc-item toc-depth-2"><a href="#表格" data-toc-id="表格">表格</a></li>
+<li class="toc-item toc-depth-3"><a href="#聊斋志异名篇一览" data-toc-id="聊斋志异名篇一览">《聊斋志异》名篇一览</a></li>
+<li class="toc-item toc-depth-2"><a href="#代码" data-toc-id="代码">代码</a></li>
+<li class="toc-item toc-depth-3"><a href="#古代诗词格律检测程序" data-toc-id="古代诗词格律检测程序">古代诗词格律检测程序</a></li>
+<li class="toc-item toc-depth-2"><a href="#数学公式" data-toc-id="数学公式">数学公式</a></li>
+<li class="toc-item toc-depth-2"><a href="#图表" data-toc-id="图表">图表</a></li>
+<li class="toc-item toc-depth-3"><a href="#婴宁身世揭秘流程图" data-toc-id="婴宁身世揭秘流程图">婴宁身世揭秘流程图</a></li>
+<li class="toc-item toc-depth-3"><a href="#聊斋志异人物关系图" data-toc-id="聊斋志异人物关系图">《聊斋志异》人物关系图</a></li>
+<li class="toc-item toc-depth-3"><a href="#聊斋志异婴宁思维导图" data-toc-id="聊斋志异婴宁思维导图">《聊斋志异·婴宁》思维导图</a></li>
+<li class="toc-item toc-depth-2"><a href="#引用" data-toc-id="引用">引用</a></li>
+<li class="toc-item toc-depth-2"><a href="#任务列表" data-toc-id="任务列表">任务列表</a></li>
+<li class="toc-item toc-depth-3"><a href="#聊斋志异婴宁阅读清单" data-toc-id="聊斋志异婴宁阅读清单">《聊斋志异·婴宁》阅读清单</a></li>
+<li class="toc-item toc-depth-2"><a href="#脚注" data-toc-id="脚注">脚注</a></li>
+<li class="toc-item toc-depth-2"><a href="#分隔线" data-toc-id="分隔线">分隔线</a></li>
+<li class="toc-item toc-depth-2"><a href="#表情符号与特殊字符" data-toc-id="表情符号与特殊字符">表情符号与特殊字符</a></li>
+<li class="toc-item toc-depth-3"><a href="#古典标点符号" data-toc-id="古典标点符号">古典标点符号</a></li></ul></details>
+
+      <article class="prose">
+<p><em>以《聊斋志异·婴宁》之美，展现 Markdown 之妙</em></p>
+<hr>
+<h2 id="目录"><a class="heading-anchor" href="#目录" aria-hidden="true">#</a>目录</h2>
+<ul>
+<li><a href="#标题格式">标题格式</a></li>
+<li><a href="#文本格式">文本格式</a></li>
+<li><a href="#列表">列表</a></li>
+<li><a href="#链接与图片">链接与图片</a></li>
+<li><a href="#表格">表格</a></li>
+<li><a href="#代码">代码</a></li>
+<li><a href="#数学公式">数学公式</a></li>
+<li><a href="#图表">图表 (Mermaid、PlantUML、Markmap)</a></li>
+<li><a href="#引用">引用</a></li>
+<li><a href="#任务列表">任务列表</a></li>
+<li><a href="#脚注">脚注</a></li>
+<li><a href="#分隔线">分隔线</a></li>
+</ul>
+<hr>
+<h2 id="标题格式"><a class="heading-anchor" href="#标题格式" aria-hidden="true">#</a>标题格式</h2>
+<h1 id="第一回奇遇山中花神女"><a class="heading-anchor" href="#第一回奇遇山中花神女" aria-hidden="true">#</a>第一回：奇遇山中花神女</h1>
+<h2 id="王子服游于山中"><a class="heading-anchor" href="#王子服游于山中" aria-hidden="true">#</a>王子服游于山中</h2>
+<h3 id="忽见一女子美貌异常"><a class="heading-anchor" href="#忽见一女子美貌异常" aria-hidden="true">#</a>忽见一女子，美貌异常</h3>
+<h4 id="女子巧笑倩兮美目盼兮"><a class="heading-anchor" href="#女子巧笑倩兮美目盼兮" aria-hidden="true">#</a>女子巧笑倩兮，美目盼兮</h4>
+<h5 id="问其姓名言为婴宁"><a class="heading-anchor" href="#问其姓名言为婴宁" aria-hidden="true">#</a>问其姓名，言为婴宁</h5>
+<h6 id="自此王子服心神不宁"><a class="heading-anchor" href="#自此王子服心神不宁" aria-hidden="true">#</a>自此王子服心神不宁</h6>
+<hr>
+<h2 id="文本格式"><a class="heading-anchor" href="#文本格式" aria-hidden="true">#</a>文本格式</h2>
+<p><strong>王子服</strong>游学期间，偶遇一位<em>绝色佳人</em>，名唤<em><strong>婴宁</strong></em>。此女子巧笑如花，令人心驰神往。</p>
+<p><del>世人皆言狐仙魅惑</del>，然婴宁之美，乃天然去雕饰。</p>
+<p>婴宁善笑，终日不绝，其声如银铃般清脆。</p>
+<p>王子服问道：&quot;姑娘家住何方？&quot;婴宁答曰：&quot;<code>山中有舍，与母同居。</code>&quot;</p>
+<p>水分子为H<sub>2</sub>O，古人亦知水之重要。</p>
+<p>这个故事发生在明朝万历年间，约16<sup>世纪</sup>末期。</p>
+<hr>
+<h2 id="列表"><a class="heading-anchor" href="#列表" aria-hidden="true">#</a>列表</h2>
+<h3 id="婴宁的奇异之处"><a class="heading-anchor" href="#婴宁的奇异之处" aria-hidden="true">#</a>婴宁的奇异之处</h3>
+<ul>
+<li><strong>外貌特征：</strong><ul>
+<li>肌肤如雪 ❄️</li>
+<li>笑容如花 🌸</li>
+<li>眉目如画 🎨<ul>
+<li>柳眉弯弯</li>
+<li>杏眼盈盈</li>
+</ul>
+</li>
+<li>身姿婀娜 💃</li>
+<li>声音清脆如黄莺 🐦</li>
+</ul>
+</li>
+</ul>
+<h3 id="故事发展顺序"><a class="heading-anchor" href="#故事发展顺序" aria-hidden="true">#</a>故事发展顺序</h3>
+<ol>
+<li><strong>初次相遇</strong><ol>
+<li>王子服游学途中</li>
+<li>山中偶遇婴宁</li>
+</ol>
+</li>
+<li><strong>相识相知</strong></li>
+<li><strong>身世之谜</strong><ul>
+<li>发现其为狐仙转世</li>
+<li>母亲亦非凡人</li>
+</ul>
+</li>
+<li><strong>终成眷属</strong></li>
+</ol>
+<hr>
+<h2 id="链接与图片"><a class="heading-anchor" href="#链接与图片" aria-hidden="true">#</a>链接与图片</h2>
+<p>王子服的故事可参见<a href="https://zh.wikipedia.org/wiki/聊斋志异" target="_blank" rel="noopener noreferrer">《聊斋志异》原文</a>。</p>
+<img src="https://miaoyan.app/assets/notes/liaozhai.jpg" width="500" loading="lazy" decoding="async" data-zoomable><p>更多蒲松龄作品请访问<a href="https://www.gushiwen.org" target="_blank" rel="noopener noreferrer">古典文学网站</a>。</p>
+<p>您也可以跳转到文档的其他章节，如<a href="#标题格式">标题格式</a>。</p>
+<hr>
+<h2 id="表格"><a class="heading-anchor" href="#表格" aria-hidden="true">#</a>表格</h2>
+<div class="table-wrap"><table><thead><tr><th>人物</th><th>身份</th><th>特点</th><th>名句</th></tr></thead><tbody><tr><td><strong>婴宁</strong></td><td>狐仙</td><td>善笑如花</td><td>&quot;与君初相识，犹如故人归&quot;</td></tr><tr><td><strong>王子服</strong></td><td>书生</td><td>痴情专一</td><td>&quot;此情可待成追忆&quot;</td></tr><tr><td><strong>婴宁之母</strong></td><td>狐仙</td><td>慈祥睿智</td><td>&quot;有情人终成眷属&quot;</td></tr><tr><td><strong>鬼仆</strong></td><td>精怪</td><td>忠心护主</td><td>&quot;主人有命，奴不敢违&quot;</td></tr></tbody></table></div>
+<h3 id="聊斋志异名篇一览"><a class="heading-anchor" href="#聊斋志异名篇一览" aria-hidden="true">#</a>《聊斋志异》名篇一览</h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">篇目</th><th style="text-align:center">类型</th><th style="text-align:right">评分</th><th style="text-align:center">推荐度</th></tr></thead><tbody><tr><td style="text-align:left">婴宁</td><td style="text-align:center">狐仙</td><td style="text-align:right">9.5分</td><td style="text-align:center">⭐⭐⭐⭐⭐</td></tr><tr><td style="text-align:left">倩女幽魂</td><td style="text-align:center">鬼魂</td><td style="text-align:right">9.8分</td><td style="text-align:center">⭐⭐⭐⭐⭐</td></tr><tr><td style="text-align:left">崂山道士</td><td style="text-align:center">神怪</td><td style="text-align:right">8.5分</td><td style="text-align:center">⭐⭐⭐⭐</td></tr><tr><td style="text-align:left">画皮</td><td style="text-align:center">妖怪</td><td style="text-align:right">9.0分</td><td style="text-align:center">⭐⭐⭐⭐⭐</td></tr></tbody></table></div>
+<hr>
+<h2 id="代码"><a class="heading-anchor" href="#代码" aria-hidden="true">#</a>代码</h2>
+<h3 id="古代诗词格律检测程序"><a class="heading-anchor" href="#古代诗词格律检测程序" aria-hidden="true">#</a>古代诗词格律检测程序</h3>
+<div class="code-block"><div class="code-header"><span class="code-lang">python</span><button class="copy-btn" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-python">def check_poem_pattern(poem_lines):
+    &quot;&quot;&quot;
+    检测古诗词的格律和韵脚
+    &quot;&quot;&quot;
+    patterns = {
+        &quot;五言&quot;: 5,
+        &quot;七言&quot;: 7,
+        &quot;词&quot;: &quot;不定长&quot;
+    }
+    
+    for line in poem_lines:
+        char_count = len(line.replace(&quot;，&quot;, &quot;&quot;).replace(&quot;。&quot;, &quot;&quot;))
+        
+        if char_count == 5:
+            print(f&quot;五言诗句：{line}&quot;)
+        elif char_count == 7:
+            print(f&quot;七言诗句：{line}&quot;)
+        else:
+            print(f&quot;词句或其他：{line}&quot;)
+    
+    return &quot;格律检测完成&quot;
+
+# 婴宁诗句示例
+poem = [
+    &quot;山中有美人兮，心悦君兮君不知&quot;,
+    &quot;美目盼兮巧笑倩，狐仙下凡入人间&quot;
+]
+
+check_poem_pattern(poem)</code></pre></div>
+<p>蒲松龄在《聊斋志异》中写道：<code>性痴，则其志凝：故书痴者文必工，艺痴者技必良。</code></p>
+<hr>
+<h2 id="数学公式"><a class="heading-anchor" href="#数学公式" aria-hidden="true">#</a>数学公式</h2>
+<p>古代数学中的美学比例，如黄金分割：</p>
+<p><div class="math-block">$$\phi = \frac{1 + \sqrt{5}}{2} \approx 1.618$$</div></p>
+<p>婴宁的美貌可用数学公式表达：
+<span class="math-inline">$Beauty = \lim_{time \to \infty} \frac{inner\_beauty}{outer\_beauty} = constant$</span></p>
+<p>古人云：&quot;数学之美，在于：
+<div class="math-block">$$\sum_{n=1}^{\infty} \frac{element_n}{time^n} = eternal\_beauty$$</div></p>
+<hr>
+<h2 id="图表"><a class="heading-anchor" href="#图表" aria-hidden="true">#</a>图表</h2>
+<h3 id="婴宁身世揭秘流程图"><a class="heading-anchor" href="#婴宁身世揭秘流程图" aria-hidden="true">#</a>婴宁身世揭秘流程图</h3>
+<div class="diagram-card"><div class="mermaid">graph TD
+    A[王子服游学] --&gt; B{山中遇美女}
+    B --&gt;|一见钟情| C[询问身世]
+    C --&gt; D[婴宁自称山中居住]
+    D --&gt; E{寻访其家}
+    E --&gt;|发现异常| F[屋舍时有时无]
+    E --&gt;|深入了解| G[发现其母]
+    F --&gt; H[怀疑仙狐身份]
+    G --&gt; H
+    H --&gt; I[真相大白]
+    I --&gt; J[狐仙转世]
+    J --&gt; K[有情人终成眷属]</div></div>
+<h3 id="聊斋志异人物关系图"><a class="heading-anchor" href="#聊斋志异人物关系图" aria-hidden="true">#</a>《聊斋志异》人物关系图</h3>
+<figure class="media-figure diagram-figure"><img src="https://www.plantuml.com/plantuml/svg/PL7BJi905DttAsQfCVn05uP_y0k86cE2B01NneG2DKKegGym6WX4BKXuQ974Fe3-pDoPyXVUQKigSJTpvfxNdNIXcCaNBo-oqd4sKoWGtgp3r60TdLn9XAHW-026BfEZOluyToQGm1rJRoKJwWpuOqyWh3Ha_QLC-DE2LLH43fXjmtImjn-UhJACNl1yBSKMC5h0J8dqUQU7WiYj6zHx3f6QmykEJA1TvPEx45atWta3PxmkjTj24nfj4SDrOVKQkO3LuiqlL8EPyz-BVUhKdKUEs_n1IKbCjnMOgd7J58BKxxBRTp2_eUh7HJG3r0-crB7aNulDP4czcrXSQGIBDzH1gZuEMHsThdLgUvWsOYKRJgKEjyl0Tfh5r9OKtyLJCYYJpNrFx7QdpWuTCGoBC-p7ak98oK3CmAtwVV0hc0ZCcfG-pPtWp_y2" alt="PlantUML Diagram" loading="lazy" decoding="async" data-zoomable><figcaption>PlantUML</figcaption></figure>
+<h3 id="聊斋志异婴宁思维导图"><a class="heading-anchor" href="#聊斋志异婴宁思维导图" aria-hidden="true">#</a>《聊斋志异·婴宁》思维导图</h3>
+<div class="diagram-card markmap-card"><div class="markmap"><script type="text/template">
+# 聊斋志异·婴宁
+- **王子服**
+  - 身份：书生
+  - 性格：痴情专一
+  - 命运：有情人终成眷属
+- **婴宁**
+  - 真身：狐仙转世
+  - 特征：善笑如花
+  - 性格：纯真烂漫
+  - 美貌：绝世倾城
+- **婴宁母亲**
+  - 身份：老狐仙
+  - 性格：慈祥睿智
+  - 作用：成全恋情
+- **鬼仆**
+  - 职责：守护主人
+  - 忠诚：至死不渝
+</script></div></div>
+<hr>
+<h2 id="引用"><a class="heading-anchor" href="#引用" aria-hidden="true">#</a>引用</h2>
+<p>蒲松龄在《聊斋志异》序言中写道：</p>
+<blockquote>
+<p>才非干宝，雅爱搜神；情类黄州，喜人谈鬼。</p>
+<p>闻则命笔，遂以成编。久之，四方同人，又以邮筒相寄，
+因而物以类聚。</p>
+<p>于是积而为卷。</p>
+</blockquote>
+<p>关于婴宁的性格描述：</p>
+<blockquote>
+<p>婴宁曰：&quot;诺。&quot;遂与俱归。女频频微笑。</p>
+<blockquote>
+<p>生问：&quot;何笑？&quot;</p>
+<blockquote>
+<p>女曰：&quot;我笑你痴耳。&quot;</p>
+</blockquote>
+</blockquote>
+</blockquote>
+<hr>
+<h2 id="任务列表"><a class="heading-anchor" href="#任务列表" aria-hidden="true">#</a>任务列表</h2>
+<h3 id="聊斋志异婴宁阅读清单"><a class="heading-anchor" href="#聊斋志异婴宁阅读清单" aria-hidden="true">#</a>《聊斋志异·婴宁》阅读清单</h3>
+<ul>
+<li><input checked="" disabled="" type="checkbox"> 初读原文，了解故事梗概</li>
+<li><input checked="" disabled="" type="checkbox"> 分析人物性格特点<ul>
+<li><input checked="" disabled="" type="checkbox"> 婴宁：善笑、纯真、痴情</li>
+<li><input checked="" disabled="" type="checkbox"> 王子服：痴情、执着、善良</li>
+</ul>
+</li>
+<li><input checked="" disabled="" type="checkbox"> 理解故事主题</li>
+<li><input disabled="" type="checkbox"> 对比其他狐仙故事<ul>
+<li><input checked="" disabled="" type="checkbox"> 与《倩女幽魂》对比</li>
+<li><input disabled="" type="checkbox"> 与《白蛇传》对比</li>
+<li><input disabled="" type="checkbox"> 与《西厢记》对比</li>
+</ul>
+</li>
+<li><input disabled="" type="checkbox"> 分析文学价值</li>
+<li><input checked="" disabled="" type="checkbox"> 欣赏古典文学之美</li>
+</ul>
+<hr>
+<h2 id="脚注"><a class="heading-anchor" href="#脚注" aria-hidden="true">#</a>脚注</h2>
+<p>《聊斋志异》<sup class="fn-ref" id="fnref-1"><a href="#fn-1">[1]</a></sup>是中国古典文学的瑰宝，其中《婴宁》一篇<sup class="fn-ref" id="fnref-2"><a href="#fn-2">[2]</a></sup>更是描绘了狐仙与书生的动人恋情。蒲松龄<sup class="fn-ref" id="fnref-3"><a href="#fn-3">[3]</a></sup>通过这些故事，展现了其对美好爱情的向往<sup class="fn-ref" id="fnref-4"><a href="#fn-4">[4]</a></sup>和对封建礼教的批判<sup class="fn-ref" id="fnref-5"><a href="#fn-5">[5]</a></sup>。</p>
+<hr>
+<h2 id="分隔线"><a class="heading-anchor" href="#分隔线" aria-hidden="true">#</a>分隔线</h2>
+<p>婴宁的故事分为几个重要阶段：</p>
+<hr>
+<p><strong>第一阶段：初遇山中</strong>
+王子服游学途中，偶遇婴宁...</p>
+<hr>
+<p><strong>第二阶段：情愫暗生</strong>
+两人相识相知，情意绵绵...</p>
+<hr>
+<p><strong>第三阶段：身世之谜</strong>
+发现婴宁非凡人，乃狐仙转世...</p>
+<hr>
+<h2 id="表情符号与特殊字符"><a class="heading-anchor" href="#表情符号与特殊字符" aria-hidden="true">#</a>表情符号与特殊字符</h2>
+<p>婴宁的情感表达：</p>
+<p>😊 终日笑容满面，如春花绽放
+😍 对王子服一见钟情<br>🤔 对人世间的好奇与疑惑
+😢 离别时的不舍眼泪
+😴 安详沉睡的美丽
+💕 真挚纯洁的爱情</p>
+<h3 id="古典标点符号"><a class="heading-anchor" href="#古典标点符号" aria-hidden="true">#</a>古典标点符号</h3>
+<ul>
+<li>书名号：《聊斋志异》《婴宁》</li>
+<li>省略号：王子服心想……</li>
+<li>破折号：婴宁笑道——&quot;公子好痴！&quot;</li>
+<li>版权符号：© 蒲松龄原著</li>
+<li>箭头：现实 → 梦境 ← 仙境</li>
+</ul>
+<hr>
+<p><em>&quot;情之所钟，正在我辈。&quot;</em>（《世说新语·伤逝》）</p>
+<p><strong>Markdown 语法演示完毕</strong></p>
+<hr>
+<blockquote>
+<p>本文档以《聊斋志异·婴宁》的故事为载体，展示妙言对 Markdown 语法的支持。从基础格式到数学公式、流程图等高级功能，妙言助您轻松创作结构清晰、格式优美的文档。</p>
+</blockquote>
+<p>愿妙言伴您写出更多妙语佳文！✍️</p>
+
+<section class="footnotes" aria-label="脚注"><hr><ol><li id="fn-1">清代蒲松龄创作的文言短篇小说集 <a class="fn-back" href="#fnref-1" aria-label="返回正文">↩</a></li>
+<li id="fn-2">全书491篇故事中最著名的篇章之一 <a class="fn-back" href="#fnref-2" aria-label="返回正文">↩</a></li>
+<li id="fn-3">字留仙，号柳泉居士，清代文学家 <a class="fn-back" href="#fnref-3" aria-label="返回正文">↩</a></li>
+<li id="fn-4">通过人狐恋表达对纯真爱情的赞美 <a class="fn-back" href="#fnref-4" aria-label="返回正文">↩</a></li>
+<li id="fn-5">批判当时社会的虚伪和冷漠 <a class="fn-back" href="#fnref-5" aria-label="返回正文">↩</a></li></ol></section>
+
+      </article>
+
+      <footer class="article-footer">
+        <a href="../../">← 返回全部文章</a>
+        <span>Published from MiaoYan</span>
+      </footer>
+    </main>
+
+    <aside class="toc-aside" aria-label="文章目录"><p class="toc-title">目录</p><ul class="toc-list"><li class="toc-item toc-depth-2"><a href="#目录" data-toc-id="目录">目录</a></li>
+<li class="toc-item toc-depth-2"><a href="#标题格式" data-toc-id="标题格式">标题格式</a></li>
+<li class="toc-item toc-depth-2"><a href="#王子服游于山中" data-toc-id="王子服游于山中">王子服游于山中</a></li>
+<li class="toc-item toc-depth-3"><a href="#忽见一女子美貌异常" data-toc-id="忽见一女子美貌异常">忽见一女子，美貌异常</a></li>
+<li class="toc-item toc-depth-2"><a href="#文本格式" data-toc-id="文本格式">文本格式</a></li>
+<li class="toc-item toc-depth-2"><a href="#列表" data-toc-id="列表">列表</a></li>
+<li class="toc-item toc-depth-3"><a href="#婴宁的奇异之处" data-toc-id="婴宁的奇异之处">婴宁的奇异之处</a></li>
+<li class="toc-item toc-depth-3"><a href="#故事发展顺序" data-toc-id="故事发展顺序">故事发展顺序</a></li>
+<li class="toc-item toc-depth-2"><a href="#链接与图片" data-toc-id="链接与图片">链接与图片</a></li>
+<li class="toc-item toc-depth-2"><a href="#表格" data-toc-id="表格">表格</a></li>
+<li class="toc-item toc-depth-3"><a href="#聊斋志异名篇一览" data-toc-id="聊斋志异名篇一览">《聊斋志异》名篇一览</a></li>
+<li class="toc-item toc-depth-2"><a href="#代码" data-toc-id="代码">代码</a></li>
+<li class="toc-item toc-depth-3"><a href="#古代诗词格律检测程序" data-toc-id="古代诗词格律检测程序">古代诗词格律检测程序</a></li>
+<li class="toc-item toc-depth-2"><a href="#数学公式" data-toc-id="数学公式">数学公式</a></li>
+<li class="toc-item toc-depth-2"><a href="#图表" data-toc-id="图表">图表</a></li>
+<li class="toc-item toc-depth-3"><a href="#婴宁身世揭秘流程图" data-toc-id="婴宁身世揭秘流程图">婴宁身世揭秘流程图</a></li>
+<li class="toc-item toc-depth-3"><a href="#聊斋志异人物关系图" data-toc-id="聊斋志异人物关系图">《聊斋志异》人物关系图</a></li>
+<li class="toc-item toc-depth-3"><a href="#聊斋志异婴宁思维导图" data-toc-id="聊斋志异婴宁思维导图">《聊斋志异·婴宁》思维导图</a></li>
+<li class="toc-item toc-depth-2"><a href="#引用" data-toc-id="引用">引用</a></li>
+<li class="toc-item toc-depth-2"><a href="#任务列表" data-toc-id="任务列表">任务列表</a></li>
+<li class="toc-item toc-depth-3"><a href="#聊斋志异婴宁阅读清单" data-toc-id="聊斋志异婴宁阅读清单">《聊斋志异·婴宁》阅读清单</a></li>
+<li class="toc-item toc-depth-2"><a href="#脚注" data-toc-id="脚注">脚注</a></li>
+<li class="toc-item toc-depth-2"><a href="#分隔线" data-toc-id="分隔线">分隔线</a></li>
+<li class="toc-item toc-depth-2"><a href="#表情符号与特殊字符" data-toc-id="表情符号与特殊字符">表情符号与特殊字符</a></li>
+<li class="toc-item toc-depth-3"><a href="#古典标点符号" data-toc-id="古典标点符号">古典标点符号</a></li></ul></aside>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片预览">
+    <button class="lightbox-close" id="lbClose" type="button" aria-label="关闭">×</button>
+    <button class="lightbox-nav lightbox-prev" id="lbPrev" type="button" aria-label="上一张">‹</button>
+    <img id="lbImg" src="" alt="">
+    <div class="lightbox-caption" id="lbCaption"></div>
+    <button class="lightbox-nav lightbox-next" id="lbNext" type="button" aria-label="下一张">›</button>
+  </div>
+
+  <script>
+(function() {
+  // Theme sync & toggle
+  var root = document.documentElement;
+  var btn = document.getElementById('themeToggle');
+  var label = document.getElementById('themeLabel');
+  var hljsLight = document.getElementById('hljs-light');
+  var hljsDark = document.getElementById('hljs-dark');
+
+  function applyTheme(t) {
+    root.setAttribute('data-theme', t);
+    if (label) label.textContent = t === 'dark' ? '深色' : '浅色';
+    if (hljsLight && hljsDark) {
+      hljsLight.media = t === 'dark' ? 'not all' : 'all';
+      hljsDark.media = t === 'dark' ? 'all' : 'not all';
+    }
+  }
+  applyTheme(root.getAttribute('data-theme') || 'light');
+
+  if (btn) {
+    btn.addEventListener('click', function() {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('miaoyan-theme', next);
+      applyTheme(next);
+    });
+  }
+
+  // Reading progress bar
+  var bar = document.getElementById('progressBar');
+  window.addEventListener('scroll', function() {
+    if (!bar) return;
+    var doc = document.documentElement;
+    var scrollable = doc.scrollHeight - doc.clientHeight;
+    var pct = scrollable > 0 ? Math.min(100, (window.scrollY / scrollable) * 100) : 0;
+    bar.style.width = pct + '%';
+  }, { passive: true });
+
+  // Copy code buttons
+  document.querySelectorAll('.copy-btn').forEach(function(copyBtn) {
+    copyBtn.addEventListener('click', function() {
+      var code = copyBtn.closest('.code-block').querySelector('pre code');
+      if (!code) return;
+      navigator.clipboard.writeText(code.textContent || '').then(function() {
+        var orig = copyBtn.textContent;
+        copyBtn.textContent = '已复制';
+        setTimeout(function() { copyBtn.textContent = orig; }, 1600);
+      });
+    });
+  });
+
+  // TOC Scrollspy
+  var tocLinks = Array.from(document.querySelectorAll('.toc-aside .toc-item a'));
+  if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
+    var headings = tocLinks
+      .map(function(a) { return document.getElementById(a.getAttribute('data-toc-id')); })
+      .filter(Boolean);
+    var obs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          var id = entry.target.id;
+          tocLinks.forEach(function(a) {
+            a.classList.toggle('active', a.getAttribute('data-toc-id') === id);
+          });
+        }
+      });
+    }, { rootMargin: '-72px 0px -70% 0px', threshold: 0 });
+    headings.forEach(function(h) { obs.observe(h); });
+  }
+
+  // Image Lightbox
+  var images = Array.from(document.querySelectorAll('.prose img[data-zoomable]'));
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbCap = document.getElementById('lbCaption');
+  var lbPrev = document.getElementById('lbPrev');
+  var lbNext = document.getElementById('lbNext');
+  var currentIndex = -1;
+
+  function showImage(idx) {
+    if (idx < 0 || idx >= images.length) return;
+    currentIndex = idx;
+    var el = images[idx];
+    lbImg.src = el.currentSrc || el.src;
+    lbImg.alt = el.alt || '';
+    lbCap.textContent = el.alt || ((idx + 1) + ' / ' + images.length);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    if (lbPrev) lbPrev.style.display = images.length > 1 ? 'flex' : 'none';
+    if (lbNext) lbNext.style.display = images.length > 1 ? 'flex' : 'none';
+  }
+
+  function closeLb() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  images.forEach(function(img, idx) {
+    img.addEventListener('click', function() { showImage(idx); });
+  });
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  lb.addEventListener('click', function(e) { if (e.target === lb) closeLb(); });
+  if (lbPrev) lbPrev.addEventListener('click', function(e) { e.stopPropagation(); showImage((currentIndex - 1 + images.length) % images.length); });
+  if (lbNext) lbNext.addEventListener('click', function(e) { e.stopPropagation(); showImage((currentIndex + 1) % images.length); });
+  document.addEventListener('keydown', function(e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowLeft') showImage((currentIndex - 1 + images.length) % images.length);
+    if (e.key === 'ArrowRight') showImage((currentIndex + 1) % images.length);
+  });
+})();
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/highlight.js@11.11.1/lib/common.min.js" onload="window.hljs && hljs.highlightAll()"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="window.renderMathInElement && renderMathInElement(document.querySelector('.prose'), { delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError: false })"></script>
+  <script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+mermaid.initialize({ startOnLoad: true, theme: isDark ? 'dark' : 'neutral', securityLevel: 'loose' });
+</script>
+  <script src="https://cdn.jsdelivr.net/npm/markmap-autoloader@0.18"></script>
+</body>
+</html>
