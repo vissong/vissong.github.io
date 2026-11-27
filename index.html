@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vissong's Notes</title>
+  <meta name="description" content="从妙言发布的笔记与技术分享">
+  
+<script>
+(function() {
+  var saved = localStorage.getItem('miaoyan-theme');
+  var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  var theme = saved || (prefersDark ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', theme);
+})();
+</script>
+  <style>
+
+:root {
+  --bg: #faf9f6;
+  --surface: #ffffff;
+  --surface-subtle: #f3f1ec;
+  --text: #1c1f23;
+  --text-secondary: #5c6470;
+  --text-muted: #8a929e;
+  --border: rgba(28, 31, 35, 0.09);
+  --border-strong: rgba(28, 31, 35, 0.16);
+  --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.08);
+  --code-bg: #f4f3ef;
+  --code-header: #eae8e2;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 8px 28px rgba(15, 23, 42, 0.07);
+  --radius: 12px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Inter", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Menlo, Monaco, Consolas, monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #111316;
+  --surface: #181b20;
+  --surface-subtle: #20242b;
+  --text: #e6e8ec;
+  --text-secondary: #a1a9b5;
+  --text-muted: #707885;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --accent: #60a5fa;
+  --accent-soft: rgba(96, 165, 250, 0.14);
+  --code-bg: #191d24;
+  --code-header: #222730;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 10px 32px rgba(0, 0, 0, 0.42);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.82;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+.brand:hover { text-decoration: none; color: var(--accent); }
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  border-radius: 9px;
+  height: 34px;
+  padding: 0 11px;
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.16s ease;
+}
+.icon-btn:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+  background: var(--surface-subtle);
+}
+
+
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+
+.hero {
+  margin-bottom: 36px;
+}
+.hero h1 {
+  margin: 0 0 10px;
+  font-size: clamp(28px, 4.5vw, 38px);
+  font-weight: 760;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+.hero p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 16px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.search-input {
+  flex: 1 1 240px;
+  max-width: 340px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+.search-input:focus { border-color: var(--accent); }
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.filter-pill {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.filter-pill:hover { border-color: var(--border-strong); color: var(--text); }
+.filter-pill.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.post-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.post-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 20px;
+  padding: 22px 24px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+.post-card:hover {
+  text-decoration: none;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+.card-body { flex: 1; min-width: 0; }
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+.category-pill {
+  display: inline-flex;
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 500;
+}
+.card-title {
+  margin: 0 0 8px;
+  font-size: 19px;
+  line-height: 1.4;
+  font-weight: 680;
+  color: var(--text);
+}
+.card-excerpt {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card-thumb {
+  width: 148px;
+  height: 104px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  align-self: center;
+}
+.card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.empty-state {
+  padding: 48px 24px;
+  text-align: center;
+  border: 1px dashed var(--border-strong);
+  border-radius: 14px;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  margin-top: 64px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .container { padding: 32px 16px 72px; }
+  .post-card { flex-direction: column-reverse; padding: 18px; }
+  .card-thumb { width: 100%; height: 170px; }
+}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">Vissong's Notes</a>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="切换浅色或深色主题">
+          <span>◐</span>
+          <span id="themeLabel">主题</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Vissong's Notes</h1>
+      <p>从妙言发布的笔记与技术分享 · 共 1 篇</p>
+    </section>
+
+    <div class="toolbar">
+      <input class="search-input" id="searchInput" type="search" placeholder="搜索标题、关键词或标签…" aria-label="搜索文章">
+      
+    </div>
+
+    <section class="post-list" id="postList">
+
+      <a class="post-card" href="./p/note-0066f6d/" data-category="笔记" data-search="厨房思路 参考图： 调整： 华帝的尺寸： 西门子水玲珑：https://item.jd.com/100168429868.html?pcdk=hs3ep6pcovhbedk697bnujd7wcjr3h5ye3k7cbt4upgoeip1d2cp5gnaej0o.3z6a.ai3x&amp;spmtag=ytaymt… 笔记 ">
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="category-pill">笔记</span>
+            <span>2026-11-25</span>
+            <span>· 1 分钟</span>
+            <span>· 5 个媒体</span>
+          </div>
+          <h2 class="card-title">厨房思路</h2>
+          <p class="card-excerpt">参考图： 调整： 华帝的尺寸： 西门子水玲珑：https://item.jd.com/100168429868.html?pcdk=hS3eP6PCovHBeDk697BnUjD7WCJR3H5ye3k7CbT4upGoeiP1D2Cp5GnAEj0O.3z6a.aI3x&amp;spmTag=YTAyMT…</p>
+        </div>
+        <div class="card-thumb"><img src="./p/note-0066f6d/media/EE7B1987-1D66-43F9-B908-A114E7D573B5_1_105_c.jpeg" alt="" loading="lazy"></div>
+      </a>
+    </section>
+
+    <footer class="site-footer">
+      <span>© 2026 vissong</span>
+      <span>Powered by MiaoYan Publish</span>
+    </footer>
+  </main>
+
+  <script>
+(function() {
+  var root = document.documentElement;
+  var btn = document.getElementById('themeToggle');
+  var label = document.getElementById('themeLabel');
+  function applyTheme(t) {
+    root.setAttribute('data-theme', t);
+    if (label) label.textContent = t === 'dark' ? '深色' : '浅色';
+  }
+  applyTheme(root.getAttribute('data-theme') || 'light');
+  if (btn) {
+    btn.addEventListener('click', function() {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('miaoyan-theme', next);
+      applyTheme(next);
+    });
+  }
+
+  var searchInput = document.getElementById('searchInput');
+  var cards = Array.from(document.querySelectorAll('.post-card'));
+  var activeCat = '';
+
+  function filterCards() {
+    var q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+    cards.forEach(function(card) {
+      var catOk = !activeCat || card.getAttribute('data-category') === activeCat;
+      var qOk = !q || (card.getAttribute('data-search') || '').indexOf(q) !== -1;
+      card.style.display = (catOk && qOk) ? '' : 'none';
+    });
+  }
+
+  if (searchInput) searchInput.addEventListener('input', filterCards);
+  document.querySelectorAll('.filter-pill').forEach(function(pill) {
+    pill.addEventListener('click', function() {
+      document.querySelectorAll('.filter-pill').forEach(function(p) { p.classList.remove('active'); });
+      pill.classList.add('active');
+      activeCat = pill.getAttribute('data-cat') || '';
+      filterCards();
+    });
+  });
+})();
+  </script>
+</body>
+</html>
